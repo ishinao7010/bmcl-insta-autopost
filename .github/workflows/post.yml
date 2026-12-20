@@ -1,0 +1,87 @@
+name: BMCL求人をInstagramに投稿
+
+on:
+  schedule:
+    # 毎日 18:00 JST（= 09:00 UTC）。GitHub の混雑で数分〜数十分遅れることがあります
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "投稿せずに画像とキャプションだけ作る（確認用）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Tokyo
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 依存パッケージを入れる
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk
+
+      - name: 次の求人を選んで画像とキャプションを作る
+        id: prep
+        run: python scripts/main.py prepare
+
+      - name: 確認用に画像とキャプションを保存（Actions の Artifacts からダウンロード可）
+        if: steps.prep.outputs.has_job == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-${{ steps.prep.outputs.job_id }}
+          path: |
+            images/${{ steps.prep.outputs.job_id }}.jpg
+            images/${{ steps.prep.outputs.job_id }}.txt
+
+      - name: 画像をリポジトリに置く（Instagram が取りに来る公開URLにする）
+        id: upload
+        if: steps.prep.outputs.has_job == 'true' && env.DRY_RUN != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/
+          git commit -m "画像を追加: ${{ steps.prep.outputs.job_id }}"
+          git push
+          SHA=$(git rev-parse HEAD)
+          URL="https://raw.githubusercontent.com/${{ github.repository }}/${SHA}/${{ steps.prep.outputs.image }}"
+          # 公開URLで画像が見えるまで待つ（リポジトリが非公開だとここで失敗します）
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
+            [ "$code" = "200" ] && break
+            sleep 5
+          done
+          [ "$code" = "200" ] || { echo "画像URLにアクセスできません($code): $URL"; exit 1; }
+          echo "image_url=$URL" >> "$GITHUB_OUTPUT"
+
+      - name: Instagram に投稿
+        if: steps.prep.outputs.has_job == 'true' && env.DRY_RUN != 'true'
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python scripts/main.py publish --image-url "${{ steps.upload.outputs.image_url }}"
+
+      - name: 投稿済みの記録を保存
+        if: steps.prep.outputs.has_job == 'true' && env.DRY_RUN != 'true'
+        run: |
+          git add data/posted.json
+          git commit -m "投稿済み: ${{ steps.prep.outputs.job_id }}"
+          git push

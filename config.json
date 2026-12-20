@@ -1,0 +1,4 @@
+{
+  "_comment": "exclude_keywords: タイトル・仕事内容にこの語を含む求人は投稿しない（医師以外の職種など）",
+  "exclude_keywords": ["看護業務", "ナース統括"]
+}
