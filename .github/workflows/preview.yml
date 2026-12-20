@@ -1,0 +1,31 @@
+name: 確認用画像を作る（投稿しない）
+on:
+  push:
+    branches: [preview-images]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Tokyo
+      DRY_RUN: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-noto-cjk
+      - id: prep
+        run: python scripts/main.py prepare
+      - run: |
+          mkdir -p preview && cp images/*.jpg images/*.txt preview/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f preview/
+          git commit -m "確認用画像" && git push
