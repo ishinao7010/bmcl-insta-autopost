@@ -66,13 +66,13 @@
   }
 
   .title {
-    margin-top: 40px; font-size: 42px; font-weight: 700; line-height: 1.5; color: var(--navy);
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-    padding-left: 24px; border-left: 6px solid var(--gold);
+    margin-top: 36px; margin-bottom: 32px; font-size: 40px; font-weight: 700; line-height: 1.5; color: var(--navy);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    padding-left: 24px; border-left: 6px solid var(--gold); flex-shrink: 0;
   }
 
   .card {
-    margin-top: auto; margin-bottom: 0; background: rgba(255,255,255,.72); border: 2px solid var(--line);
+    flex-shrink: 0; margin-top: auto; margin-bottom: 0; background: rgba(255,255,255,.72); border: 2px solid var(--line);
     padding: 30px 36px; display: flex; flex-direction: column; gap: 18px;
   }
   .row { display: flex; gap: 24px; align-items: flex-start; }
@@ -85,7 +85,7 @@
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
 
-  .foot { margin-top: 28px; display: flex; justify-content: space-between; align-items: flex-end; white-space: nowrap; }
+  .foot { flex-shrink: 0; margin-top: 28px; display: flex; justify-content: space-between; align-items: flex-end; white-space: nowrap; }
   .cta { font-size: 32px; font-weight: 900; color: var(--navy); letter-spacing: .04em; }
   .cta span { color: var(--gold); }
   .meta { text-align: right; font-size: 18px; color: #6b6355; line-height: 1.6; }
@@ -141,6 +141,14 @@
           t.style.fontSize = (fs * 0.95) + "px";
         }
       }
+    }
+    // キャッチコピーが2行に収まらない・下の枠とぶつかる場合は文字を小さくする
+    const wrap = document.querySelector(".wrap");
+    const title = document.querySelector(".title");
+    const fits = () => title.scrollHeight <= title.clientHeight + 1 && wrap.scrollHeight <= wrap.clientHeight + 1;
+    let g = 20;
+    while (!fits() && g-- > 0 && parseFloat(getComputedStyle(title).fontSize) > 30) {
+      title.style.fontSize = (parseFloat(getComputedStyle(title).fontSize) - 2) + "px";
     }
   };
 </script>
