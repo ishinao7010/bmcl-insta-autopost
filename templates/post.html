@@ -46,13 +46,18 @@
   td.salary small { display: block; font-size: 22px; font-weight: 500; color: #555; }
   td .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
-  .cta { margin-top: auto; flex-shrink: 0; border-top: 2px dashed #cfcfcf; padding-top: 30px;
+  .cta { margin-top: auto; flex-shrink: 0; border-top: 2px dashed #cfcfcf; padding-top: 26px;
     display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .cta .lead { font-size: 24px; color: #555; font-weight: 700; }
   .cta .main { margin-top: 6px; font-size: 36px; font-weight: 900; line-height: 1.35; }
   .cta .main em { font-style: normal; background: linear-gradient(transparent 60%, #ffe27a 60%); padding: 0 4px; }
   .cta .save { flex-shrink: 0; text-align: center; font-size: 20px; font-weight: 700; color: #555; }
   .cta .save svg { display: block; margin: 0 auto 6px; }
+  .ways { margin-top: 14px; display: flex; gap: 12px; }
+  .pill { font-size: 22px; font-weight: 900; border-radius: 999px; padding: 6px 18px; color: #fff; }
+  .pill small { font-size: 18px; font-weight: 700; margin-left: 10px; opacity: .9; }
+  .pill.line { background: #06c755; }
+  .pill.dm { background: #111; }
 </style>
 </head>
 <body>
@@ -80,8 +85,12 @@
       </table>
       <div class="cta">
         <div>
-          <div class="lead">気になったら、DMで求人IDを送るだけ</div>
-          <div class="main">「<em>{{ job_id }}</em>」とDMで詳細をお送りします</div>
+          <div class="lead">気になったら、求人IDを送るだけ</div>
+          <div class="main">「<em>{{ job_id }}</em>」を LINE か DM へ</div>
+          <div class="ways">
+            <span class="pill line">LINE<small>プロフィールのリンクから</small></span>
+            <span class="pill dm">DM<small>このアカウントへ</small></span>
+          </div>
         </div>
         <div class="save">
           <svg width="44" height="52" viewBox="0 0 24 28" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"><path d="M3 2h18v24l-9-7-9 7z"/></svg>
