@@ -46,10 +46,13 @@
   td.salary small { display: block; font-size: 22px; font-weight: 500; color: #555; }
   td .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 
-  .cta { margin-top: auto; background: #111; color: #fff; border-radius: 6px; text-align: center;
-    font-size: 30px; font-weight: 700; padding: 26px 0; flex-shrink: 0; }
-  .cta span { display: inline-block; margin-left: 14px; width: 40px; height: 40px; border-radius: 50%;
-    background: #fff; color: #111; font-size: 26px; line-height: 40px; vertical-align: 2px; }
+  .cta { margin-top: auto; flex-shrink: 0; border-top: 2px dashed #cfcfcf; padding-top: 30px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .cta .lead { font-size: 24px; color: #555; font-weight: 700; }
+  .cta .main { margin-top: 6px; font-size: 36px; font-weight: 900; line-height: 1.35; }
+  .cta .main em { font-style: normal; background: linear-gradient(transparent 60%, #ffe27a 60%); padding: 0 4px; }
+  .cta .save { flex-shrink: 0; text-align: center; font-size: 20px; font-weight: 700; color: #555; }
+  .cta .save svg { display: block; margin: 0 auto 6px; }
 </style>
 </head>
 <body>
@@ -75,7 +78,16 @@
         {% if work %}<tr><th>仕事内容</th><td><div class="clamp">{{ work }}</div></td></tr>{% endif %}
         {% if place %}<tr><th>勤務地</th><td>{{ place }}</td></tr>{% endif %}
       </table>
-      <div class="cta">求人詳細はプロフィールのリンクから<span>→</span></div>
+      <div class="cta">
+        <div>
+          <div class="lead">気になったら、DMで求人IDを送るだけ</div>
+          <div class="main">「<em>{{ job_id }}</em>」とDMで詳細をお送りします</div>
+        </div>
+        <div class="save">
+          <svg width="44" height="52" viewBox="0 0 24 28" fill="none" stroke="#111" stroke-width="2.2" stroke-linejoin="round"><path d="M3 2h18v24l-9-7-9 7z"/></svg>
+          保存して<br>あとで見返す
+        </div>
+      </div>
     </div>
   </main>
 <script>
