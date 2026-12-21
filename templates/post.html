@@ -78,7 +78,7 @@
       <div class="meta">{{ meta }}</div>
       <div class="title">{{ title }}</div>
       <table>
-        {% if salary_main %}<tr><th>{{ salary_label }}</th><td class="salary">{{ salary_main }}{% if salary_note %}<small>{{ salary_note }}</small>{% endif %}</td></tr>{% endif %}
+        {% if salary_main %}<tr><th>給与</th><td class="salary">{{ salary_main }}{% if salary_note %}<small>{{ salary_note }}</small>{% endif %}</td></tr>{% endif %}
         {% if hours %}<tr><th>勤務時間</th><td><div class="clamp">{{ hours }}</div></td></tr>{% endif %}
         {% if work %}<tr><th>仕事内容</th><td><div class="clamp">{{ work }}</div></td></tr>{% endif %}
         {% if place %}<tr><th>勤務地</th><td>{{ place }}</td></tr>{% endif %}
