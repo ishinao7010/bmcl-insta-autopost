@@ -26,9 +26,17 @@ def template_vars(job: Job) -> dict:
         "salary_unit": sal["unit"],
         "salary_amount": amount,
         "title": job.title,
-        "hours": short_hours(job.hours) if job.hours else "",
-        "work": truncate(job.work, 60),
+        "hours": job.hours,
+        "work": job.work,
         "access": truncate(job.access, 30),
+        # 求人一覧と同じ並びで見せるための項目
+        "badges": [b for b in ("匿名求人",) if b in job.badges]
+                  + (["問い合わせ後に開示"] if "匿名求人" in job.badges else []),
+        "meta": " | ".join(x for x in (job.employment, job.department, job.location) if x),
+        "salary_label": job.salary_label,
+        "salary_main": job.salary_main,
+        "salary_note": job.salary_note,
+        "place": job.location + (f"｜{job.access}" if job.access else ""),
     }
 
 

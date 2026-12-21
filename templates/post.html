@@ -4,140 +4,88 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&family=Cormorant+Garamond:wght@600;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=block" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1c2b4a;
-    --gold: #a57a2c;
-    --gold-light: #d8b46a;
-    --cream: #fbf7ef;
-    --line: #d9c08c;
-  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1350px; }
   body {
-    font-family: "Noto Sans JP", sans-serif;
-    color: var(--navy);
-    background:
-      #fbf7ef;
-    position: relative;
-    overflow: hidden;
+    font-family: "Noto Sans JP", sans-serif; color: #111; background: #f7f7f5;
+    display: flex; flex-direction: column; overflow: hidden;
   }
-  .frame { position: absolute; inset: 28px; border: 2px solid var(--line); pointer-events: none; }
-  .sparkle { position: absolute; color: var(--gold-light); opacity: .8; font-size: 26px; }
-  .yen {
-    position: absolute; right: 40px; top: 360px;
-    font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 520px; line-height: 1;
-    color: #efe4d0; opacity: .55; z-index: 0;
-  }
-  .wrap { position: absolute; inset: 28px; padding: 64px 64px 56px; display: flex; flex-direction: column; z-index: 1; }
+  header { background: #fff; border-bottom: 1px solid #e5e5e5; padding: 34px 56px 28px; flex-shrink: 0; }
+  .logo { font-size: 46px; font-weight: 900; letter-spacing: .02em; }
+  .logo small { font-size: 20px; font-weight: 700; letter-spacing: .2em; margin-left: 10px; }
+  .lic { margin-top: 4px; font-size: 18px; color: #777; }
 
-  .top { display: flex; align-items: center; justify-content: space-between; }
-  .chips { display: flex; gap: 14px; align-items: center; }
-  .chip {
-    font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 30px; letter-spacing: .12em;
-    color: var(--gold); border: 2px solid var(--gold); padding: 10px 24px 12px; background: rgba(255,255,255,.6);
-  }
-  .chip.sub { color: var(--navy); border-color: var(--line); font-family: "Noto Sans JP"; font-weight: 700; font-size: 26px; letter-spacing: .06em; padding: 10px 20px; }
-  .brand {
-    font-family: "Cormorant Garamond", serif; font-weight: 700; font-size: 44px; letter-spacing: .18em;
-    background: linear-gradient(180deg, #c9a253 0%, #8f6420 100%); -webkit-background-clip: text; color: transparent;
-  }
-
-  .loc-label { margin-top: 120px; font-size: 26px; font-weight: 700; letter-spacing: .3em; color: var(--gold); }
-  .loc {
-    margin-top: 6px; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 112px; line-height: 1.15;
-    white-space: nowrap; letter-spacing: .02em;
-  }
-
-  .salary-label { margin-top: 64px; font-size: 26px; font-weight: 700; letter-spacing: .3em; color: var(--gold); }
-  .salary-label b { color: var(--navy); letter-spacing: .1em; margin-left: 10px; font-size: 30px; }
-  .salary { margin-top: 4px; white-space: nowrap; }
-  .salary .unit {
-    font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 56px; color: var(--navy);
-    border-bottom: 4px solid var(--gold); padding-bottom: 2px;
-  }
-  .salary .amount {
-    font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 168px; line-height: 1.1; display: inline-block; letter-spacing: -.01em;
-    background: linear-gradient(180deg, #b8893a 0%, #8a5f1c 45%, #c79d4f 70%, #8f6420 100%);
-    -webkit-background-clip: text; color: transparent;
-    
-  }
-
-  .title {
-    margin-top: auto; margin-bottom: 0; font-size: 40px; font-weight: 700; line-height: 1.5; color: var(--navy);
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    padding-left: 24px; border-left: 6px solid var(--gold); flex-shrink: 0;
-  }
+  main { flex: 1; padding: 44px 56px 48px; display: flex; flex-direction: column; min-height: 0; }
+  .eyebrow { font-size: 20px; letter-spacing: .2em; color: #666; }
+  h1 { margin-top: 6px; font-size: 48px; font-weight: 900; }
 
   .card {
-    flex-shrink: 0; margin-top: auto; margin-bottom: 0; background: rgba(255,255,255,.72); border: 2px solid var(--line);
-    padding: 30px 36px; display: flex; flex-direction: column; gap: 18px;
+    margin-top: 28px; background: #fff; border: 1px solid #e3e3e3; border-top: 6px solid #555;
+    box-shadow: 0 10px 30px rgba(0,0,0,.06); padding: 34px 36px 36px;
+    flex: 1; display: flex; flex-direction: column; min-height: 0;
   }
-  .row { display: flex; gap: 24px; align-items: flex-start; }
-  .row .k {
-    flex: 0 0 150px; font-size: 26px; font-weight: 700; color: #fff; background: var(--navy);
-    text-align: center; padding: 6px 0; letter-spacing: .1em;
-  }
-  .row .v {
-    font-size: 30px; font-weight: 500; line-height: 1.5; padding-top: 2px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .badges { display: flex; gap: 10px; }
+  .badge { font-size: 20px; font-weight: 700; border: 1px solid #333; padding: 6px 14px; }
+  .badge.dark { background: #111; color: #fff; border-color: #111; }
+  .jid { font-size: 18px; color: #999; text-align: right; }
 
-  .foot { flex-shrink: 0; margin-top: 64px; padding-top: 32px; border-top: 2px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; white-space: nowrap; }
-  .cta { font-size: 32px; font-weight: 900; color: var(--navy); letter-spacing: .04em; }
-  .cta span { color: var(--gold); }
-  .meta { text-align: right; font-size: 18px; color: #6b6355; line-height: 1.6; }
+  .meta { margin-top: 26px; font-size: 28px; font-weight: 700; color: #444; }
+  .title { margin-top: 12px; font-size: 36px; font-weight: 900; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  table { margin-top: 26px; width: 100%; border-collapse: collapse; border: 1px solid #e3e3e3; }
+  th, td { border-bottom: 1px solid #e3e3e3; text-align: left; vertical-align: middle; }
+  tr:last-child th, tr:last-child td { border-bottom: none; }
+  th { width: 190px; background: #fafafa; border-right: 1px solid #e3e3e3; font-size: 24px; font-weight: 700;
+    color: #444; text-align: center; padding: 22px 10px; }
+  td { padding: 20px 28px; font-size: 27px; line-height: 1.6; white-space: pre-line; }
+  td.salary { font-size: 40px; font-weight: 900; }
+  td.salary small { display: block; font-size: 22px; font-weight: 500; color: #555; }
+  td .clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .cta { margin-top: auto; background: #111; color: #fff; border-radius: 6px; text-align: center;
+    font-size: 30px; font-weight: 700; padding: 26px 0; flex-shrink: 0; }
+  .cta span { display: inline-block; margin-left: 14px; width: 40px; height: 40px; border-radius: 50%;
+    background: #fff; color: #111; font-size: 26px; line-height: 40px; vertical-align: 2px; }
 </style>
 </head>
 <body>
-  <div class="frame"></div>
-
-  <div class="wrap">
-    <div class="top">
-      <div class="chips">
-        <div class="chip">医師求人</div>
-        {% if employment %}<div class="chip sub">{{ employment }}</div>{% endif %}
-        {% if department %}<div class="chip sub">{{ department }}</div>{% endif %}
+  <header>
+    <div class="logo">BMCL<small>BY MEDICALS</small></div>
+    <div class="lic">有料職業紹介事業許可番号：13-ユ-315883</div>
+  </header>
+  <main>
+    <div class="eyebrow">POSITIONS</div>
+    <h1>求人情報</h1>
+    <div class="card">
+      <div class="top">
+        <div class="badges">
+          {% for b in badges %}<div class="badge{% if b == '新着' %} dark{% endif %}">{{ b }}</div>{% endfor %}
+        </div>
+        <div class="jid">求人ID: {{ job_id }}</div>
       </div>
-      <div class="brand">BMCL</div>
+      <div class="meta">{{ meta }}</div>
+      <div class="title">{{ title }}</div>
+      <table>
+        {% if salary_main %}<tr><th>{{ salary_label }}</th><td class="salary">{{ salary_main }}{% if salary_note %}<small>{{ salary_note }}</small>{% endif %}</td></tr>{% endif %}
+        {% if hours %}<tr><th>勤務時間</th><td><div class="clamp">{{ hours }}</div></td></tr>{% endif %}
+        {% if work %}<tr><th>仕事内容</th><td><div class="clamp">{{ work }}</div></td></tr>{% endif %}
+        {% if place %}<tr><th>勤務地</th><td>{{ place }}</td></tr>{% endif %}
+      </table>
+      <div class="cta">求人詳細はプロフィールのリンクから<span>→</span></div>
     </div>
-
-    <div class="loc-label">LOCATION</div>
-    <div class="loc fit" data-max="952">{{ location }}</div>
-
-    <div class="salary-label">SALARY<b>{{ salary_unit }}</b></div>
-    <div class="salary fit" data-max="952"><div class="amount">{{ salary_amount }}</div></div>
-
-    <div class="title">{{ title }}</div>
-
-
-    <div class="foot">
-      <div class="cta">詳細は<span>プロフィールのリンク</span>から</div>
-      <div class="meta">求人ID：{{ job_id }}<br>有料職業紹介事業許可番号：13-ユ-315883</div>
-    </div>
-  </div>
-
+  </main>
 <script>
-  // 横幅をはみ出す要素（勤務地・給与）は文字サイズを縮めて1行に収める
+  // カードからはみ出す場合は本文の文字を少しずつ小さくする
   window.fitText = () => {
-    for (const el of document.querySelectorAll(".fit")) {
-      const max = Number(el.dataset.max);
-      let guard = 60;
-      while (el.scrollWidth > max && guard-- > 0) {
-        for (const t of [el, ...el.querySelectorAll("*")]) {
-          const fs = parseFloat(getComputedStyle(t).fontSize);
-          t.style.fontSize = (fs * 0.95) + "px";
-        }
-      }
-    }
-    // キャッチコピーが2行に収まらない・下の枠とぶつかる場合は文字を小さくする
-    const wrap = document.querySelector(".wrap");
-    const title = document.querySelector(".title");
-    const fits = () => title.scrollHeight <= title.clientHeight + 1 && wrap.scrollHeight <= wrap.clientHeight + 1;
-    let g = 20;
-    while (!fits() && g-- > 0 && parseFloat(getComputedStyle(title).fontSize) > 30) {
-      title.style.fontSize = (parseFloat(getComputedStyle(title).fontSize) - 2) + "px";
+    const card = document.querySelector(".card");
+    const els = [...document.querySelectorAll("td, .title, .meta")];
+    let g = 30;
+    while (card.scrollHeight > card.clientHeight + 1 && g-- > 0) {
+      for (const el of els) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * 0.95) + "px";
     }
   };
 </script>
