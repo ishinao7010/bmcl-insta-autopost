@@ -22,9 +22,9 @@ jobs:
           python -m playwright install --with-deps chromium
           sudo apt-get install -y -q fonts-noto-cjk
       - id: prep
-        run: python scripts/main.py prepare
+        run: python scripts/main.py preview --job-id J73659815
       - run: |
-          mkdir -p preview && cp images/*.jpg images/*.txt preview/ 2>/dev/null || true
+          mkdir -p preview && cp out/preview/*.jpg out/preview/*.txt preview/ 2>/dev/null || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f preview/
